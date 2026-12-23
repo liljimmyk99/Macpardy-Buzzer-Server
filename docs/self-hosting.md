@@ -102,20 +102,36 @@ entry, the one your proxy added.
 
 ## Limits and the grace period
 
-| Variable | Default | |
-|---|---|---|
-| `MACPARDY_MAX_ROOMS` | `20` | Games at once |
-| `MACPARDY_MAX_PHONES_PER_ROOM` | `24` | Beyond it a phone is refused (`roomFull`) |
-| `MACPARDY_MAX_PENDING_PHONES` | `200` | Sockets that haven't joined a room yet |
-| `MACPARDY_GRACE_PERIOD` | `45` | Seconds to keep a room after its Mac drops, 30–60 |
+Rooms, phones per room and sockets waiting to join are capped; see [Configuration](#configuration).
+A phone that joins a full room is refused (`roomFull`).
 
 If the Mac's connection drops (Wi-Fi blip, laptop sleep), its room and phones are kept for the
 grace period. Phones show the buzzers as unavailable, and when the Mac comes back it takes the
 room back and the game carries on. After the grace period every phone is told the game ended
 and the room is closed. Message sizes are limited too (64 KB from phones, 1 MB from the Mac).
 
-All settings, with their flags, are in the table in
-[the README](../README.md#configuration).
+## Configuration
+
+Flags win over environment variables. The token can only come from the environment or a
+file, so it doesn't show in `ps`.
+
+| Variable | Flag | Default | |
+|---|---|---|---|
+| `MACPARDY_HOST_TOKEN` | — | (required) | The host token, at least 16 characters |
+| `MACPARDY_HOST_TOKEN_FILE` | `--host-token-file` | | Or a file holding it (Docker secret) |
+| `MACPARDY_PORT` | `--port` | `8472` | |
+| `MACPARDY_BIND` | `--bind` | `0.0.0.0` | |
+| `MACPARDY_PUBLIC_URL` | `--public-url` | | Where phones reach the server; sent to the Mac for information |
+| `MACPARDY_TRUST_FORWARDED_FOR` | `--trust-forwarded-for` | `false` | Use `X-Forwarded-For` for client addresses. Only behind a reverse proxy, with the server reachable through it alone |
+| `MACPARDY_GRACE_PERIOD` | `--grace-period` | `45` | Seconds to keep a room after its Mac drops, 30–60 |
+| `MACPARDY_MAX_ROOMS` | `--max-rooms` | `20` | |
+| `MACPARDY_MAX_PHONES_PER_ROOM` | `--max-phones-per-room` | `24` | |
+| `MACPARDY_MAX_PENDING_PHONES` | `--max-pending-phones` | `200` | Sockets that haven't joined a room yet |
+| `MACPARDY_LOG_LEVEL` | `--log-level` | `info` | `debug`, `info`, `notice`, `warning`, `error` |
+
+The compose file passes on `MACPARDY_GRACE_PERIOD`, `MACPARDY_MAX_ROOMS`,
+`MACPARDY_MAX_PHONES_PER_ROOM` and `MACPARDY_LOG_LEVEL` from `.env`. To change another setting,
+add it to the `buzzer` service's `environment`.
 
 ## Security and privacy
 

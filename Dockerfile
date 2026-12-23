@@ -5,7 +5,7 @@
 #   docker build -t macpardy-buzzer-server .
 #
 # It speaks plain HTTP; put a reverse proxy that handles HTTPS in front of it
-# (see docker-compose.yml and README.md).
+# (see docker-compose.yml and docs/self-hosting.md).
 
 # ── Build ──────────────────────────────────────────────────────────────────
 FROM swift:6.2-noble AS build
