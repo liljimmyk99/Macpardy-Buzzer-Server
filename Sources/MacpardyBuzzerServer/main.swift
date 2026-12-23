@@ -3,7 +3,7 @@
 //  macpardy-buzzer-server
 //
 //  The self-hosted buzzer server (#103). Run behind a reverse proxy that
-//  handles HTTPS; see Packages/MacpardyBuzzer/README.md.
+//  handles HTTPS; see docs/self-hosting.md.
 //
 //    macpardy-buzzer-server [options]       run the server (--help for options)
 //    macpardy-buzzer-server healthcheck     exit 0 if the local server is healthy
